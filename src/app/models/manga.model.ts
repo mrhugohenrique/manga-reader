@@ -8,7 +8,7 @@ export interface Manga {
     description: { [key: string]: string };
     isLocked: boolean;
     links: { [key: string]: string };
-    originalLanguage: string;
+    originalLanguage: string[];
     lastVolume: string;
     lastChapter: string;
     publicationDemographic: string;
@@ -21,7 +21,6 @@ export interface Manga {
     createdAt: string;
     updatedAt: string;
     version: number;
-    availableTranslatedLanguages: string[];
     latestUploadedChapter: string;
   };
   relationships: Relationship[];

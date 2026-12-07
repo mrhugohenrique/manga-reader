@@ -6,20 +6,25 @@ import {
   FavoriteManga,
 } from "../../services/favorites.service";
 import { MangaCardComponent } from "../../components/manga-card/manga-card.component";
+import { RouterModule } from "@angular/router";
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline';
+
 
 @Component({
   selector: "app-favorites",
   standalone: true,
-  imports: [CommonModule, MangaCardComponent],
+   imports: [CommonModule, MangaCardComponent, RouterModule, NgIconComponent],
+  providers: [provideIcons({ heroMagnifyingGlass })],
   template: `
     <div class="min-h-screen bg-gray-50 dark:bg-manga-dark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="text-center mb-8">
-          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Seus Mangás Favoritos
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4" i18n="@@favorites.title">
+            Your Favorite Manga
           </h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400">
-            Acompanhe seus mangás favoritos e continue de onde parou
+          <p class="text-lg text-gray-600 dark:text-gray-400" i18n="@@favorites.subtitle">
+            Keep track of your favorite manga and continue where you left off
           </p>
         </div>
 
@@ -42,7 +47,7 @@ import { MangaCardComponent } from "../../components/manga-card/manga-card.compo
                   <div
                     class="flex items-center justify-between text-white text-xs"
                   >
-                    <span>Progresso</span>
+                    <span i18n="@@favorites.progress">Progress</span>
                     <span>{{ favorite.readingProgress }}%</span>
                   </div>
                   <div class="w-full bg-gray-600 rounded-full h-1 mt-1">
@@ -61,31 +66,22 @@ import { MangaCardComponent } from "../../components/manga-card/manga-card.compo
               <div class="text-8xl mb-6">💔</div>
               <h3
                 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4"
+                i18n="@@favorites.empty.title"
               >
-                Nenhum favorito ainda
+                No favorites yet
               </h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto">
-                Explore nossa coleção e adicione seus mangás favoritos para
-                acompanhar facilmente
+              <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto" i18n="@@favorites.empty.message">
+                Explore our collection and add your favorite manga to easily keep track
               </p>
               <a
                 routerLink="/"
                 class="btn-primary inline-flex items-center space-x-2"
               >
-                <svg
+                <ng-icon
+                  name="heroMagnifyingGlass"
                   class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  ></path>
-                </svg>
-                <span>Explorar Mangás</span>
+                ></ng-icon>
+                <span i18n="@@favorites.empty.explore">Explore Manga</span>
               </a>
             </div>
           </ng-template>

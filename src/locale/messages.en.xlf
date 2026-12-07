@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="pt-BR" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="app.title" datatype="html">
+        <source>Manga Reader</source>
+        <target>Manga Reader</target>
+      </trans-unit>
+      <trans-unit id="nav.home" datatype="html">
+        <source>Home</source>
+        <target>Home</target>
+      </trans-unit>
+      <trans-unit id="nav.favorites" datatype="html">
+        <source>Favorites</source>
+        <target>Favorites</target>
+      </trans-unit>
+      <trans-unit id="theme.toggle" datatype="html">
+        <source>Light mode</source>
+        <target>Light mode</target>
+      </trans-unit>
+      <trans-unit id="footer.copyright" datatype="html">
+        <source>© <x id="INTERPOLATION" equiv-text="{{ currentYear }}"/> Manga Reader. All rights reserved.</source>
+        <target>© <x id="INTERPOLATION" equiv-text="{{ currentYear }}"/> Manga Reader. All rights reserved.</target>
+      </trans-unit>
+      <trans-unit id="footer.github" datatype="html">
+        <source>GitHub - Hugo Henrique</source>
+        <target>GitHub - Hugo Henrique</target>
+      </trans-unit>
+      <trans-unit id="home.title" datatype="html">
+        <source>Discover New Manga</source>
+        <target>Discover New Manga</target>
+      </trans-unit>
+      <trans-unit id="home.subtitle" datatype="html">
+        <source>Explore a vast collection of manga and find your next favorite reads</source>
+        <target>Explore a vast collection of manga and find your next favorite reads</target>
+      </trans-unit>
+      <trans-unit id="search.placeholder" datatype="html">
+        <source>Search manga...</source>
+        <target>Search manga...</target>
+      </trans-unit>
+      <trans-unit id="filter.language.all" datatype="html">
+        <source>All Languages</source>
+        <target>All Languages</target>
+      </trans-unit>
+      <trans-unit id="filter.language.portuguese" datatype="html">
+        <source>Portuguese</source>
+        <target>Portuguese</target>
+      </trans-unit>
+      <trans-unit id="filter.language.english" datatype="html">
+        <source>English</source>
+        <target>English</target>
+      </trans-unit>
+      <trans-unit id="filter.language.japanese" datatype="html">
+        <source>Japanese</source>
+        <target>Japanese</target>
+      </trans-unit>
+      <trans-unit id="filter.language.spanish" datatype="html">
+        <source>Spanish</source>
+        <target>Spanish</target>
+      </trans-unit>
+      <trans-unit id="filter.language.french" datatype="html">
+        <source>French</source>
+        <target>French</target>
+      </trans-unit>
+      <trans-unit id="filter.language.german" datatype="html">
+        <source>German</source>
+        <target>German</target>
+      </trans-unit>
+      <trans-unit id="filter.language.italian" datatype="html">
+        <source>Italian</source>
+        <target>Italian</target>
+      </trans-unit>
+      <trans-unit id="filter.language.korean" datatype="html">
+        <source>Korean</source>
+        <target>Korean</target>
+      </trans-unit>
+      <trans-unit id="filter.language.chinese" datatype="html">
+        <source>Chinese</source>
+        <target>Chinese</target>
+      </trans-unit>
+      <trans-unit id="filter.language.russian" datatype="html">
+        <source>Russian</source>
+        <target>Russian</target>
+      </trans-unit>
+      <trans-unit id="filter.status.all" datatype="html">
+        <source>All Status</source>
+        <target>All Status</target>
+      </trans-unit>
+      <trans-unit id="filter.status.ongoing" datatype="html">
+        <source>Ongoing</source>
+        <target>Ongoing</target>
+      </trans-unit>
+      <trans-unit id="filter.status.completed" datatype="html">
+        <source>Completed</source>
+        <target>Completed</target>
+      </trans-unit>
+      <trans-unit id="filter.status.hiatus" datatype="html">
+        <source>Hiatus</source>
+        <target>Hiatus</target>
+      </trans-unit>
+      <trans-unit id="filter.status.cancelled" datatype="html">
+        <source>Cancelled</source>
+        <target>Cancelled</target>
+      </trans-unit>
+      <trans-unit id="sort.popular" datatype="html">
+        <source>Most Popular</source>
+        <target>Most Popular</target>
+      </trans-unit>
+      <trans-unit id="sort.recent" datatype="html">
+        <source>Recently Updated</source>
+        <target>Recently Updated</target>
+      </trans-unit>
+      <trans-unit id="sort.newest" datatype="html">
+        <source>Newest</source>
+        <target>Newest</target>
+      </trans-unit>
+      <trans-unit id="sort.az" datatype="html">
+        <source>A-Z</source>
+        <target>A-Z</target>
+      </trans-unit>
+      <trans-unit id="sort.za" datatype="html">
+        <source>Z-A</source>
+        <target>Z-A</target>
+      </trans-unit>
+      <trans-unit id="results.showing" datatype="html">
+        <source>Showing <x id="INTERPOLATION" equiv-text="{{ mangas.length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ totalResults }}"/> manga</source>
+        <target>Showing <x id="INTERPOLATION" equiv-text="{{ mangas.length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ totalResults }}"/> manga</target>
+      </trans-unit>
+      <trans-unit id="results.page" datatype="html">
+        <source>Page <x id="INTERPOLATION" equiv-text="{{ currentPage }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ totalPages }}"/></source>
+        <target>Page <x id="INTERPOLATION" equiv-text="{{ currentPage }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ totalPages }}"/></target>
+      </trans-unit>
+      <trans-unit id="results.empty.title" datatype="html">
+        <source>No manga found</source>
+        <target>No manga found</target>
+      </trans-unit>
+      <trans-unit id="results.empty.message" datatype="html">
+        <source>Try adjusting your filters or search terms</source>
+        <target>Try adjusting your filters or search terms</target>
+      </trans-unit>
+      <trans-unit id="filters.clear" datatype="html">
+        <source>Clear Filters</source>
+        <target>Clear Filters</target>
+      </trans-unit>
+      <trans-unit id="load.more" datatype="html">
+        <source>Load More</source>
+        <target>Load More</target>
+      </trans-unit>
+      <trans-unit id="loading" datatype="html">
+        <source>Loading...</source>
+        <target>Loading...</target>
+      </trans-unit>
+      <trans-unit id="error.title" datatype="html">
+        <source>Error loading manga</source>
+        <target>Error loading manga</target>
+      </trans-unit>
+      <trans-unit id="error.retry" datatype="html">
+        <source>Try Again</source>
+        <target>Try Again</target>
+      </trans-unit>
+      <trans-unit id="favorites.title" datatype="html">
+        <source>Your Favorite Manga</source>
+        <target>Your Favorite Manga</target>
+      </trans-unit>
+      <trans-unit id="favorites.subtitle" datatype="html">
+        <source>Keep track of your favorite manga and continue where you left off</source>
+        <target>Keep track of your favorite manga and continue where you left off</target>
+      </trans-unit>
+      <trans-unit id="favorites.progress" datatype="html">
+        <source>Progress</source>
+        <target>Progress</target>
+      </trans-unit>
+      <trans-unit id="favorites.empty.title" datatype="html">
+        <source>No favorites yet</source>
+        <target>No favorites yet</target>
+      </trans-unit>
+      <trans-unit id="favorites.empty.message" datatype="html">
+        <source>Explore our collection and add your favorite manga to easily keep track</source>
+        <target>Explore our collection and add your favorite manga to easily keep track</target>
+      </trans-unit>
+      <trans-unit id="favorites.empty.explore" datatype="html">
+        <source>Explore Manga</source>
+        <target>Explore Manga</target>
+      </trans-unit>
+      <trans-unit id="manga.favorite.toggle" datatype="html">
+        <source>Remove from favorites</source>
+        <target>Remove from favorites</target>
+      </trans-unit>
+      <trans-unit id="manga.chapter" datatype="html">
+        <source>Ch. <x id="INTERPOLATION" equiv-text="{{ manga.attributes.lastChapter }}"/></source>
+        <target>Ch. <x id="INTERPOLATION" equiv-text="{{ manga.attributes.lastChapter }}"/></target>
+      </trans-unit>
+      <trans-unit id="status.ongoing" datatype="html">
+        <source>Ongoing</source>
+        <target>Ongoing</target>
+      </trans-unit>
+      <trans-unit id="status.completed" datatype="html">
+        <source>Completed</source>
+        <target>Completed</target>
+      </trans-unit>
+      <trans-unit id="status.hiatus" datatype="html">
+        <source>Hiatus</source>
+        <target>Hiatus</target>
+      </trans-unit>
+      <trans-unit id="status.cancelled" datatype="html">
+        <source>Cancelled</source>
+        <target>Cancelled</target>
+      </trans-unit>
+      <trans-unit id="rating.safe" datatype="html">
+        <source>Safe</source>
+        <target>Safe</target>
+      </trans-unit>
+      <trans-unit id="rating.suggestive" datatype="html">
+        <source>Suggestive</source>
+        <target>Suggestive</target>
+      </trans-unit>
+      <trans-unit id="rating.erotica" datatype="html">
+        <source>Erotica</source>
+        <target>Erotica</target>
+      </trans-unit>
+      <trans-unit id="rating.adult" datatype="html">
+        <source>Adult</source>
+        <target>Adult</target>
+      </trans-unit>
+      <trans-unit id="lang.portuguese" datatype="html">
+        <source>Portuguese</source>
+        <target>Portuguese</target>
+      </trans-unit>
+      <trans-unit id="lang.english" datatype="html">
+        <source>English</source>
+        <target>English</target>
+      </trans-unit>
+      <trans-unit id="lang.spanish" datatype="html">
+        <source>Spanish</source>
+        <target>Spanish</target>
+      </trans-unit>
+      <trans-unit id="lang.french" datatype="html">
+        <source>French</source>
+        <target>French</target>
+      </trans-unit>
+      <trans-unit id="lang.japanese" datatype="html">
+        <source>Japanese</source>
+        <target>Japanese</target>
+      </trans-unit>
+      <trans-unit id="error.manga.title" datatype="html">
+        <source>Error loading manga</source>
+        <target>Error loading manga</target>
+      </trans-unit>
+      <trans-unit id="manga.favorite.button" datatype="html">
+        <source>Remove from Favorites</source>
+        <target>Remove from Favorites</target>
+      </trans-unit>
+      <trans-unit id="manga.start.reading" datatype="html">
+        <source>Start Reading</source>
+        <target>Start Reading</target>
+      </trans-unit>
+      <trans-unit id="manga.synopsis" datatype="html">
+        <source>Synopsis</source>
+        <target>Synopsis</target>
+      </trans-unit>
+      <trans-unit id="manga.genres" datatype="html">
+        <source>Genres</source>
+        <target>Genres</target>
+      </trans-unit>
+      <trans-unit id="manga.authors" datatype="html">
+        <source>Authors</source>
+        <target>Authors</target>
+      </trans-unit>
+      <trans-unit id="manga.filter.language" datatype="html">
+        <source>Filter by language:</source>
+        <target>Filter by language:</target>
+      </trans-unit>
+      <trans-unit id="filter.all" datatype="html">
+        <source>All</source>
+        <target>All</target>
+      </trans-unit>
+      <trans-unit id="manga.chapters" datatype="html">
+        <source>Chapters (<x id="INTERPOLATION" equiv-text="{{ chapters.length }}"/>)</source>
+        <target>Chapters (<x id="INTERPOLATION" equiv-text="{{ chapters.length }}"/>)</target>
+      </trans-unit>
+      <trans-unit id="chapter.title" datatype="html">
+        <source>Chapter <x id="INTERPOLATION" equiv-text="{{ chapter.attributes.chapter || "?" }}"/></source>
+        <target>Chapter <x id="INTERPOLATION" equiv-text="{{ chapter.attributes.chapter || "?" }}"/></target>
+      </trans-unit>
+      <trans-unit id="chapter.pages" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ chapter.attributes.pages }}"/> pages</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ chapter.attributes.pages }}"/> pages</target>
+      </trans-unit>
+      <trans-unit id="chapters.empty" datatype="html">
+        <source>No chapters available</source>
+        <target>No chapters available</target>
+      </trans-unit>
+      <trans-unit id="reader.back" datatype="html">
+        <source>Back</source>
+        <target>Back</target>
+      </trans-unit>
+      <trans-unit id="reader.chapter.title" datatype="html">
+        <source>Chapter <x id="INTERPOLATION" equiv-text="{{ chapter.attributes.chapter || "?" }}"/></source>
+        <target>Chapter <x id="INTERPOLATION" equiv-text="{{ chapter.attributes.chapter || "?" }}"/></target>
+      </trans-unit>
+      <trans-unit id="reader.page.counter" datatype="html">
+        <source>Page <x id="INTERPOLATION" equiv-text="{{ currentPage + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pages.length }}"/></source>
+        <target>Page <x id="INTERPOLATION" equiv-text="{{ currentPage + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pages.length }}"/></target>
+      </trans-unit>
+      <trans-unit id="reader.page.progress" datatype="html">
+        <source>Page <x id="INTERPOLATION" equiv-text="{{ currentPage + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pages.length }}"/></source>
+        <target>Page <x id="INTERPOLATION" equiv-text="{{ currentPage + 1 }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pages.length }}"/></target>
+      </trans-unit>
+      <trans-unit id="reader.settings" datatype="html">
+        <source>Settings</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="reader.reading.mode" datatype="html">
+        <source>Reading Mode</source>
+        <target>Reading Mode</target>
+      </trans-unit>
+      <trans-unit id="reader.mode.vertical" datatype="html">
+        <source>Vertical</source>
+        <target>Vertical</target>
+      </trans-unit>
+      <trans-unit id="reader.mode.horizontal" datatype="html">
+        <source>Horizontal</source>
+        <target>Horizontal</target>
+      </trans-unit>
+      <trans-unit id="reader.page.fit" datatype="html">
+        <source>Page Fit</source>
+        <target>Page Fit</target>
+      </trans-unit>
+      <trans-unit id="reader.fit.width" datatype="html">
+        <source>Fit to Width</source>
+        <target>Fit to Width</target>
+      </trans-unit>
+      <trans-unit id="reader.fit.height" datatype="html">
+        <source>Fit to Height</source>
+        <target>Fit to Height</target>
+      </trans-unit>
+      <trans-unit id="reader.fit.screen" datatype="html">
+        <source>Fit to Screen</source>
+        <target>Fit to Screen</target>
+      </trans-unit>
+      <trans-unit id="reader.fit.original" datatype="html">
+        <source>Original Size</source>
+        <target>Original Size</target>
+      </trans-unit>
+      <trans-unit id="reader.keyboard.shortcuts" datatype="html">
+        <source>Keyboard Shortcuts</source>
+        <target>Keyboard Shortcuts</target>
+      </trans-unit>
+      <trans-unit id="reader.shortcut.next" datatype="html">
+        <source>Next page:</source>
+        <target>Next page:</target>
+      </trans-unit>
+      <trans-unit id="reader.shortcut.previous" datatype="html">
+        <source>Previous page:</source>
+        <target>Previous page:</target>
+      </trans-unit>
+      <trans-unit id="reader.shortcut.exit" datatype="html">
+        <source>Exit:</source>
+        <target>Exit:</target>
+      </trans-unit>
+      <trans-unit id="reader.keyboard.hint" datatype="html">
+        <source>Use arrow keys to navigate</source>
+        <target>Use arrow keys to navigate</target>
+      </trans-unit>
+      <trans-unit id="reader.keyboard.hint.detail" datatype="html">
+        <source>← → ↑ ↓</source>
+        <target>← → ↑ ↓</target>
+      </trans-unit>
+      <trans-unit id="reader.loading" datatype="html">
+        <source>Loading chapter...</source>
+        <target>Loading chapter...</target>
+      </trans-unit>
+      <trans-unit id="reader.error.title" datatype="html">
+        <source>Error loading chapter</source>
+        <target>Error loading chapter</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

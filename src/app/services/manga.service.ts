@@ -8,6 +8,7 @@ import {
   ChapterResponse,
   ChapterPages,
 } from "../models/manga.model";
+import { LanguageService } from "./language.service";
 
 @Injectable({
   providedIn: "root",
@@ -16,7 +17,10 @@ export class MangaService {
   private readonly API_BASE = "https://api.mangadex.org";
   private readonly COVERS_BASE = "https://uploads.mangadex.org/covers";
 
-  constructor(private _http: HttpClient) {}
+  constructor(
+    private _http: HttpClient,
+    private _languageService: LanguageService
+  ) {}
 
   getMangas(
     params: {
@@ -29,6 +33,7 @@ export class MangaService {
       publicationDemographic?: string[];
       contentRating?: string[];
       order?: { [key: string]: "asc" | "desc" };
+      translatedLanguage?: string[];
     } = {}
   ): Observable<MangaResponse> {
     let httpParams = new HttpParams();
@@ -73,6 +78,13 @@ export class MangaService {
         httpParams = httpParams.append("contentRating[]", rating);
       });
     }
+
+    const languages = params.translatedLanguage || [
+      this._languageService.getCurrentMangaDxLanguage(),
+    ];
+    languages.forEach((lang) => {
+      httpParams = httpParams.append("originalLanguage[]", lang);
+    });
 
     if (params.order) {
       Object.entries(params.order).forEach(([key, value]) => {
@@ -132,7 +144,9 @@ export class MangaService {
     httpParams = httpParams.set("includes[]", "scanlation_group");
     httpParams = httpParams.set("includes[]", "user");
 
-    const languages = params.translatedLanguage || ["pt-br", "en"];
+    const languages = params.translatedLanguage ||  [
+      this._languageService.getCurrentMangaDxLanguage(),
+    ];
     languages.forEach((lang) => {
       httpParams = httpParams.append("translatedLanguage[]", lang);
     });

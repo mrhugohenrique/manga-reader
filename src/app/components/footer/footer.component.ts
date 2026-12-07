@@ -14,8 +14,11 @@ import { RouterModule } from "@angular/router";
         <div
           class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0"
         >
-          <div class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm">
-            © {{ currentYear }} Manga Reader. Todos os direitos reservados.
+          <div
+            class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm"
+            i18n="@@footer.copyright"
+          >
+            © {{ currentYear }} Manga Reader. All rights reserved.
           </div>
           <nav class="flex space-x-4">
             <a
@@ -23,6 +26,7 @@ import { RouterModule } from "@angular/router";
               target="_blank"
               rel="noopener"
               class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-xs sm:text-sm transition-colors duration-200"
+              i18n="@@footer.github"
               >GitHub - Hugo Henrique</a
             >
           </nav>

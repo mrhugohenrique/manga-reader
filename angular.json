@@ -6,6 +6,15 @@
   "newProjectRoot": "projects",
   "projects": {
     "demo": {
+      "i18n": {
+        "sourceLocale": "pt-BR",
+        "locales": {
+          "en": {
+            "translation": "src/locale/messages.en.xlf",
+            "baseHref": "/en/"
+          }
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -16,13 +25,38 @@
               "optimization": false,
               "sourceMap": true
             },
+            "development-en": {
+              "aot": true,
+              "outputPath": "dist/demo/en",
+              "baseHref": "/en/",
+              "extractLicenses": false,
+              "namedChunks": true,
+              "optimization": false,
+              "sourceMap": true,
+              "localize": [
+                "en"
+              ]
+            },
+            "development-pt": {
+              "aot": true,
+              "outputPath": "dist/demo/pt",
+              "baseHref": "/pt/",
+              "extractLicenses": false,
+              "namedChunks": true,
+              "optimization": false,
+              "sourceMap": true,
+              "localize": [
+                "pt-BR"
+              ]
+            },
             "production": {
               "aot": true,
               "extractLicenses": true,
               "namedChunks": false,
               "optimization": true,
               "outputHashing": "all",
-              "sourceMap": false
+              "sourceMap": false,
+              "localize": true
             }
           },
           "options": {
@@ -30,9 +64,14 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "outputPath": "dist/demo",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js",
+              "@angular/localize/init"
+            ],
             "scripts": [],
-            "styles": ["src/styles.css"],
+            "styles": [
+              "src/styles.css"
+            ],
             "tsConfig": "tsconfig.app.json"
           }
         },
@@ -42,11 +81,23 @@
             "development": {
               "buildTarget": "demo:build:development"
             },
+            "development-en": {
+              "buildTarget": "demo:build:development-en"
+            },
+            "development-pt": {
+              "buildTarget": "demo:build:development-pt"
+            },
             "production": {
               "buildTarget": "demo:build:production"
             }
           },
           "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "demo:build"
+          }
         }
       },
       "prefix": "app",

@@ -6,6 +6,7 @@ import { MangaService } from "../../services/manga.service";
 import { FavoritesService } from "../../services/favorites.service";
 import { Manga, Chapter } from "../../models/manga.model";
 import { FormsModule } from "@angular/forms";
+import { LanguageService } from "../../services/language.service";
 
 @Component({
   selector: "app-manga-detail",
@@ -318,10 +319,19 @@ export class MangaDetailComponent implements OnInit, OnDestroy {
     private _route: ActivatedRoute,
     private _router: Router,
     private _mangaService: MangaService,
-    private _favoritesService: FavoritesService
+    private _favoritesService: FavoritesService,
+    private _languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
+    this.selectedLanguage = this._languageService.getCurrentMangaDxLanguage();
+    this._route.queryParams
+      .pipe(takeUntil(this._destroy$))
+      .subscribe((params) => {
+        this.selectedLanguage =
+          params["lang"] || this._languageService.getCurrentMangaDxLanguage();
+      });
+
     this._route.params
       .pipe(
         switchMap((params) => {
@@ -408,6 +418,9 @@ export class MangaDetailComponent implements OnInit, OnDestroy {
       .getChaptersByManga(this.manga.id, {
         limit: 100,
         order: { chapter: "asc" },
+        translatedLanguage: [
+          this.selectedLanguage!,
+        ],
       })
       .pipe(takeUntil(this._destroy$))
       .subscribe({
