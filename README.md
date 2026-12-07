@@ -1,111 +1,67 @@
-# 📚 Manga Reader
+# Manga Reader
 
-**A modern Angular + TailwindCSS application for manga enthusiasts to discover and read their favorite manga series.**
-
-Manga Reader is a sleek, responsive web application built with Angular 20 and TailwindCSS. It provides manga fans with a beautiful and intuitive interface to browse, discover, and read manga. The application features a clean design, smooth navigation, and optimized performance for the best reading experience.
-
-## ✨ Key Features
-
-- **Rich Manga Library**: Browse through an extensive collection of manga titles
-- **Intuitive Reading Experience**: Smooth chapter navigation and reading interface
-- **Smart Search**: Find your favorite manga quickly with advanced search capabilities
-- **Reading Progress**: Track your reading progress across different manga
-- **Responsive Design**: Seamless experience across all devices (desktop, tablet, mobile)
-- **Dark Mode**: Eye-friendly dark theme for comfortable reading
-- **Offline Support**: Read your favorite chapters even without internet connection
-- **Performance Optimized**: Built with Angular 20 for lightning-fast loading times
-
-## 🖼️ Screenshots
+A modern **Angular 20 + Tailwind CSS** web application for discovering, bookmarking, and reading manga series using the public [MangaDex API](https://api.mangadex.org/).
 
 ![App Preview](src/assets/manga-reader.gif)
 
-## 🛠️ Tech Stack
+## Key Features
 
-- **Frontend Framework**: Angular 20
-- **Styling**: TailwindCSS 3
-- **State Management**: RxJS
-- **Type Safety**: TypeScript
-- **Build Tool**: Angular CLI
-- **Package Manager**: npm
+- **Manga Catalog & Smart Search:** Browse popular titles with debounced search, status filters (`ongoing`, `completed`, `hiatus`, `cancelled`), and sorting options.
+- **Manga Detail & Chapter List:** View cover art, synopsis, tags, and chapter lists in Portuguese (`pt-br`) and English (`en`).
+- **Interactive Reader:** Switch between vertical and horizontal reading modes, adjust page fit (`width`, `height`, `both`, `original`), and navigate chapters with keyboard shortcuts.
+- **Favorites Persistence:** Save favorite titles locally using `localStorage` via `FavoritesService`.
+- **Dark Mode & Responsive UI:** Theme toggle (`ThemeService`) and mobile-friendly layout built with Tailwind CSS.
 
-## 🚀 Getting Started
+## Tech Stack
+
+- **Framework:** Angular 20 (Standalone Components)
+- **Styling:** Tailwind CSS 3
+- **Reactive State:** RxJS (`debounceTime`, `distinctUntilChanged`, `switchMap`, `BehaviorSubject`)
+- **Language:** TypeScript 5.8
+- **Data Source:** [MangaDex API](https://api.mangadex.org/)
+
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm (v9 or higher)
+- Node.js 18+
+- npm 9+
 
-### Installation
+### Installation & Local Run
 
-1. Clone the repository:
 ```bash
 git clone https://github.com/mrhugohenrique/manga-reader.git
-```
-
-2. Navigate to the project directory:
-```bash
 cd manga-reader
-```
-
-3. Install dependencies:
-```bash
 npm install
-```
-
-4. Start the development server:
-```bash
 npm start
 ```
 
-5. Open your browser and visit `http://localhost:4200`
+Open `http://localhost:4200` in your browser.
 
-## 📦 Available Scripts
+### Available Scripts
 
-- `npm start`: Launch development server with hot-reload
-- `npm run build`: Create production build
-- `npm run preview`: Preview production build locally
-- `npm run test`: Run unit tests
-- `npm run lint`: Run linting
-- `npm run e2e`: Run end-to-end tests
+- `npm start` — Starts the local development server (`ng serve`)
+- `npm run build` — Generates the production build (`ng build`)
 
-## 🏗️ Project Structure
+## Project Structure
 
-```
+```text
 src/
-├── app/              # Application components and modules
-├── assets/           # Static assets (images, fonts, etc.)
-├── environments/     # Environment configurations
-└── styles/          # Global styles and Tailwind configuration
+├── app/
+│   ├── components/   # Header, Footer, MangaCard
+│   ├── models/       # TypeScript interfaces for MangaDex responses
+│   ├── pages/        # Home, MangaDetail, Reader, Favorites
+│   └── services/     # MangaService, FavoritesService, ThemeService
+├── assets/           # Static assets and preview GIF
+└── styles.css        # Global styles and Tailwind configuration
 ```
 
-## 🎨 Features in Detail
+## License
 
-### Manga Browsing
-- Grid and list view options
-- Advanced filtering and sorting
-- Genre-based categorization
-- Latest updates section
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-### Reading Experience
-- Smooth page transitions
-- Zoom controls
-- Reading direction options
-- Progress tracking
-- Bookmarking system
+## Author
 
-### User Features
-- Reading history
-- Favorites list
-- Custom reading preferences
-- Chapter notifications
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgements
-
-- [Angular](https://angular.io/) - The web framework used
-- [Tailwind CSS](https://tailwindcss.com/) - For styling
-- [RxJS](https://rxjs.dev/) - For reactive programming
-- [Manga API Providers] - For manga data
+**Hugo Henrique**
+- GitHub: [@mrhugohenrique](https://github.com/mrhugohenrique)
+- LinkedIn: [linkedin.com/in/mrhugohenrique](https://www.linkedin.com/in/mrhugohenrique/)
