@@ -14,8 +14,11 @@ import { LanguageService } from "./language.service";
   providedIn: "root",
 })
 export class MangaService {
-  private readonly API_BASE = "https://api.mangadex.org";
-  private readonly COVERS_BASE = "https://uploads.mangadex.org/covers";
+  // MangaDex sends requests with a browser User-Agent to a bot challenge (403),
+  // so calls go through our proxy: proxy.conf.json in `ng serve`,
+  // api/mangadex.mjs + vercel.json rewrites in production.
+  private readonly API_BASE = "/api/mangadex";
+  private readonly COVERS_BASE = "/api/covers";
 
   constructor(
     private _http: HttpClient,

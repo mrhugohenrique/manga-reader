@@ -1,0 +1,16 @@
+{
+  "/api/mangadex": {
+    "target": "https://api.mangadex.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/mangadex": "" },
+    "headers": { "User-Agent": "manga-reader-dev/1.0" }
+  },
+  "/api/covers": {
+    "target": "https://uploads.mangadex.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/covers": "/covers" },
+    "headers": { "User-Agent": "manga-reader-dev/1.0" }
+  }
+}
