@@ -9,14 +9,14 @@ import { HeaderComponent } from "./app/components/header/header.component";
   standalone: true,
   imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent],
   template: `
-    <div class="min-h-screen flex flex-col bg-gray-50 dark:bg-manga-dark">
+    <div class="min-h-screen flex flex-col bg-paper-bg dark:bg-ink-bg text-paper-text dark:text-ink-text">
       <app-header></app-header>
 
-      <main class="flex-grow pb-16">
+      <main class="flex-1">
         <router-outlet></router-outlet>
       </main>
 
-      <app-footer class="fixed bottom-0 left-0 w-full"></app-footer>
+      <app-footer></app-footer>
     </div>
   `,
 })

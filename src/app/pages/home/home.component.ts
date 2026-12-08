@@ -6,58 +6,64 @@ import { MangaService } from "../../services/manga.service";
 import { Manga, MangaResponse } from "../../models/manga.model";
 import { MangaCardComponent } from "../../components/manga-card/manga-card.component";
 import { NgIconComponent, provideIcons } from "@ng-icons/core";
-import { heroMagnifyingGlass } from "@ng-icons/heroicons/outline";
+import {
+  heroMagnifyingGlass,
+  heroBookOpen,
+  heroExclamationTriangle,
+} from "@ng-icons/heroicons/outline";
 import { LanguageService } from "../../services/language.service";
 
 @Component({
   selector: "app-home",
   standalone: true,
   imports: [CommonModule, FormsModule, MangaCardComponent, NgIconComponent],
-  providers: [provideIcons({ heroMagnifyingGlass })],
+  providers: [
+    provideIcons({ heroMagnifyingGlass, heroBookOpen, heroExclamationTriangle }),
+  ],
   template: `
-    <div class="min-h-screen bg-gray-50 dark:bg-manga-dark">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="text-center mb-8">
+    <div class="min-h-screen bg-paper-bg dark:bg-ink-bg">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <header class="mb-8">
           <h1
-            class="text-4xl font-bold text-gray-900 dark:text-white mb-4"
+            class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-paper-text dark:text-ink-text mb-2"
             i18n="@@home.title"
           >
             Discover New Manga
           </h1>
           <p
-            class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
+            class="text-sm sm:text-base text-paper-secondary dark:text-ink-secondary max-w-2xl"
             i18n="@@home.subtitle"
           >
             Explore a vast collection of manga and find your next favorite reads
           </p>
-        </div>
+        </header>
 
         <div
-          class="bg-white dark:bg-manga-dark-secondary rounded-lg shadow-sm p-6 mb-8"
+          class="bg-paper-card dark:bg-ink-card border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 mb-6"
         >
-          <div class="flex flex-col lg:flex-row gap-4">
+          <div class="flex flex-col lg:flex-row gap-3">
             <div class="flex-1">
               <div class="relative">
                 <input
                   type="text"
                   [(ngModel)]="searchQuery"
                   (input)="onSearchChange()"
-                  placeholder="Search manga..."
+                  placeholder="Search manga"
                   i18n-placeholder="@@search.placeholder"
-                  class="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-manga-dark-accent rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-manga-dark text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                  class="w-full h-10 pl-9 pr-4 border border-black/[0.08] dark:border-white/[0.08] rounded-lg focus:outline-none focus:ring-2 focus:ring-seal-500 bg-paper-bg dark:bg-ink-raised text-sm text-paper-text dark:text-ink-text placeholder-paper-muted dark:placeholder-ink-muted"
                 />
                 <ng-icon
                   name="heroMagnifyingGlass"
-                  class="absolute left-3 top-3.5 h-5 w-5 text-gray-400"
+                  class="absolute left-3 top-3 h-4 w-4 text-paper-muted dark:text-ink-muted"
                 ></ng-icon>
               </div>
             </div>
 
-            <div class="lg:w-48">
+            <div class="lg:w-44">
               <select
                 [(ngModel)]="selectedLanguage"
                 (change)="onFilterChange()"
-                class="w-full py-3 px-4 border border-gray-300 dark:border-manga-dark-accent rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-manga-dark text-gray-900 dark:text-white"
+                class="w-full h-10 px-3 border border-black/[0.08] dark:border-white/[0.08] rounded-lg focus:outline-none focus:ring-2 focus:ring-seal-500 bg-paper-bg dark:bg-ink-raised text-sm text-paper-text dark:text-ink-text"
               >
                 <option value="" i18n="@@filter.language.all">
                   All Languages
@@ -95,11 +101,11 @@ import { LanguageService } from "../../services/language.service";
               </select>
             </div>
 
-            <div class="lg:w-48">
+            <div class="lg:w-44">
               <select
                 [(ngModel)]="selectedStatus"
                 (change)="onFilterChange()"
-                class="w-full py-3 px-4 border border-gray-300 dark:border-manga-dark-accent rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-manga-dark text-gray-900 dark:text-white"
+                class="w-full h-10 px-3 border border-black/[0.08] dark:border-white/[0.08] rounded-lg focus:outline-none focus:ring-2 focus:ring-seal-500 bg-paper-bg dark:bg-ink-raised text-sm text-paper-text dark:text-ink-text"
               >
                 <option value="" i18n="@@filter.status.all">All Status</option>
                 <option value="ongoing" i18n="@@filter.status.ongoing">
@@ -121,7 +127,7 @@ import { LanguageService } from "../../services/language.service";
               <select
                 [(ngModel)]="selectedSort"
                 (change)="onFilterChange()"
-                class="w-full py-3 px-4 border border-gray-300 dark:border-manga-dark-accent rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-manga-dark text-gray-900 dark:text-white"
+                class="w-full h-10 px-3 border border-black/[0.08] dark:border-white/[0.08] rounded-lg focus:outline-none focus:ring-2 focus:ring-seal-500 bg-paper-bg dark:bg-ink-raised text-sm text-paper-text dark:text-ink-text"
               >
                 <option value="followedCount.desc" i18n="@@sort.popular">
                   Most Popular
@@ -141,21 +147,21 @@ import { LanguageService } from "../../services/language.service";
 
         <div
           *ngIf="loading"
-          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mb-8"
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-8"
         >
           <div
             *ngFor="let item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
             class="animate-pulse"
           >
             <div
-              class="bg-gray-300 dark:bg-manga-dark-accent aspect-[3/4] rounded-lg mb-4"
+              class="bg-paper-raised dark:bg-ink-raised aspect-[3/4] rounded-xl mb-3"
             ></div>
             <div class="space-y-2">
               <div
-                class="h-4 bg-gray-300 dark:bg-manga-dark-accent rounded w-3/4"
+                class="h-4 bg-paper-raised dark:bg-ink-raised rounded w-3/4"
               ></div>
               <div
-                class="h-3 bg-gray-300 dark:bg-manga-dark-accent rounded w-1/2"
+                class="h-3 bg-paper-raised dark:bg-ink-raised rounded w-1/2"
               ></div>
             </div>
           </div>
@@ -163,22 +169,19 @@ import { LanguageService } from "../../services/language.service";
 
         <div
           *ngIf="!loading && totalResults > 0"
-          class="flex justify-between items-center mb-6"
+          class="flex justify-between items-center mb-4 text-xs font-mono tabular text-paper-muted dark:text-ink-muted"
         >
-          <p class="text-gray-600 dark:text-gray-400" i18n="@@results.showing">
+          <p i18n="@@results.showing">
             Showing {{ mangas.length }} of {{ totalResults }} manga
           </p>
-          <div
-            class="text-sm text-gray-500 dark:text-gray-400"
-            i18n="@@results.page"
-          >
+          <div i18n="@@results.page">
             Page {{ currentPage }} of {{ totalPages }}
           </div>
         </div>
 
         <div
           *ngIf="!loading && mangas.length > 0"
-          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mb-8"
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-8"
         >
           <app-manga-card
             *ngFor="let manga of mangas; trackBy: trackByMangaId"
@@ -190,17 +193,19 @@ import { LanguageService } from "../../services/language.service";
 
         <div
           *ngIf="!loading && !error && mangas.length === 0"
-          class="text-center py-12"
+          class="bg-paper-card dark:bg-ink-card border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-center py-12 px-6"
         >
-          <div class="text-6xl mb-4">📚</div>
+          <div class="w-10 h-10 rounded-lg bg-paper-raised dark:bg-ink-raised border border-black/[0.08] dark:border-white/[0.08] inline-flex items-center justify-center mb-4 text-paper-muted dark:text-ink-muted">
+            <ng-icon name="heroBookOpen" class="w-5 h-5"></ng-icon>
+          </div>
           <h3
-            class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+            class="text-lg font-medium text-paper-text dark:text-ink-text mb-1"
             i18n="@@results.empty.title"
           >
             No manga found
           </h3>
           <p
-            class="text-gray-600 dark:text-gray-400 mb-6"
+            class="text-sm text-paper-secondary dark:text-ink-secondary mb-6"
             i18n="@@results.empty.message"
           >
             Try adjusting your filters or search terms
@@ -223,13 +228,8 @@ import { LanguageService } from "../../services/language.service";
             [disabled]="loadingMore"
             class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <span
-              *ngIf="!loadingMore"
-              class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-              i18n="@@load.more"
-              >Load More</span
-            >
-            <span *ngIf="loadingMore" class="flex items-center space-x-2">
+            <span *ngIf="!loadingMore" i18n="@@load.more">Load More</span>
+            <span *ngIf="loadingMore" class="flex items-center gap-2">
               <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
                 <circle
                   class="opacity-25"
@@ -245,20 +245,25 @@ import { LanguageService } from "../../services/language.service";
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 ></path>
               </svg>
-              <span i18n="@@loading">Loading...</span>
+              <span i18n="@@loading">Loading</span>
             </span>
           </button>
         </div>
 
-        <div *ngIf="!loading && error" class="text-center py-12">
-          <div class="text-6xl mb-4">⚠️</div>
+        <div
+          *ngIf="!loading && error"
+          class="bg-paper-card dark:bg-ink-card border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-center py-12 px-6"
+        >
+          <div class="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 inline-flex items-center justify-center mb-4 text-red-500">
+            <ng-icon name="heroExclamationTriangle" class="w-5 h-5"></ng-icon>
+          </div>
           <h3
-            class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+            class="text-lg font-medium text-paper-text dark:text-ink-text mb-1"
             i18n="@@error.title"
           >
             Error loading manga
           </h3>
-          <p class="text-gray-600 dark:text-gray-400 mb-6">
+          <p class="text-sm text-paper-secondary dark:text-ink-secondary mb-6">
             {{ error }}
           </p>
           <button (click)="retry()" class="btn-primary" i18n="@@error.retry">
@@ -401,13 +406,13 @@ export class HomeComponent implements OnInit, OnDestroy {
             this.totalPages = Math.ceil(response.total / this._ITEMS_PER_PAGE);
             this.hasMore = this.currentPage < this.totalPages;
           } else {
-            this.error = "Erro ao carregar mangás. Tente novamente.";
+            this.error = "Erro ao carregar mangás. Tente novamente";
           }
         },
         error: (error) => {
           console.error("Erro ao carregar mangás:", error);
           this.error =
-            "Erro de conexão. Verifique sua internet e tente novamente.";
+            "Erro de conexão. Verifique sua internet e tente novamente";
         },
         complete: () => {
           this.loading = false;

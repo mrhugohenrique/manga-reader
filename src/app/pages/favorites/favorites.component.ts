@@ -7,31 +7,36 @@ import {
 } from "../../services/favorites.service";
 import { MangaCardComponent } from "../../components/manga-card/manga-card.component";
 import { RouterModule } from "@angular/router";
-import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline';
-
+import { NgIconComponent, provideIcons } from "@ng-icons/core";
+import { heroMagnifyingGlass, heroHeart } from "@ng-icons/heroicons/outline";
 
 @Component({
   selector: "app-favorites",
   standalone: true,
-   imports: [CommonModule, MangaCardComponent, RouterModule, NgIconComponent],
-  providers: [provideIcons({ heroMagnifyingGlass })],
+  imports: [CommonModule, MangaCardComponent, RouterModule, NgIconComponent],
+  providers: [provideIcons({ heroMagnifyingGlass, heroHeart })],
   template: `
-    <div class="min-h-screen bg-gray-50 dark:bg-manga-dark">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="text-center mb-8">
-          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4" i18n="@@favorites.title">
+    <div class="min-h-screen bg-paper-bg dark:bg-ink-bg">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <header class="mb-8">
+          <h1
+            class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-paper-text dark:text-ink-text mb-2"
+            i18n="@@favorites.title"
+          >
             Your Favorite Manga
           </h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400" i18n="@@favorites.subtitle">
+          <p
+            class="text-sm sm:text-base text-paper-secondary dark:text-ink-secondary max-w-2xl"
+            i18n="@@favorites.subtitle"
+          >
             Keep track of your favorite manga and continue where you left off
           </p>
-        </div>
+        </header>
 
         <div *ngIf="favorites$ | async as favorites">
           <div
             *ngIf="favorites.length > 0; else emptyState"
-            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
+            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
           >
             <div
               *ngFor="let favorite of favorites; trackBy: trackByFavoriteId"
@@ -41,45 +46,45 @@ import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline';
 
               <div
                 *ngIf="favorite.readingProgress !== undefined"
-                class="absolute bottom-2 left-2 right-2"
+                class="mt-2 bg-paper-card dark:bg-ink-card border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-3 py-2"
               >
-                <div class="bg-black/70 rounded-full px-2 py-1">
+                <div
+                  class="flex items-center justify-between text-xs text-paper-secondary dark:text-ink-secondary mb-1.5"
+                >
+                  <span i18n="@@favorites.progress">Progress</span>
+                  <span class="font-mono tabular">{{ favorite.readingProgress }}%</span>
+                </div>
+                <div class="w-full bg-paper-raised dark:bg-ink-raised rounded-full h-1 overflow-hidden">
                   <div
-                    class="flex items-center justify-between text-white text-xs"
-                  >
-                    <span i18n="@@favorites.progress">Progress</span>
-                    <span>{{ favorite.readingProgress }}%</span>
-                  </div>
-                  <div class="w-full bg-gray-600 rounded-full h-1 mt-1">
-                    <div
-                      class="bg-primary-500 h-1 rounded-full transition-all duration-300"
-                      [style.width.%]="favorite.readingProgress"
-                    ></div>
-                  </div>
+                    class="bg-seal-600 h-1 rounded-full transition-[width] duration-300"
+                    [style.width.%]="favorite.readingProgress"
+                  ></div>
                 </div>
               </div>
             </div>
           </div>
 
           <ng-template #emptyState>
-            <div class="text-center py-16">
-              <div class="text-8xl mb-6">💔</div>
+            <div class="bg-paper-card dark:bg-ink-card border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-center py-16 px-6">
+              <div class="w-10 h-10 rounded-lg bg-paper-raised dark:bg-ink-raised border border-black/[0.08] dark:border-white/[0.08] inline-flex items-center justify-center mb-4 text-paper-muted dark:text-ink-muted">
+                <ng-icon name="heroHeart" class="w-5 h-5"></ng-icon>
+              </div>
               <h3
-                class="text-2xl font-semibold text-gray-900 dark:text-white mb-4"
+                class="text-lg font-medium text-paper-text dark:text-ink-text mb-1"
                 i18n="@@favorites.empty.title"
               >
                 No favorites yet
               </h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto" i18n="@@favorites.empty.message">
+              <p
+                class="text-sm text-paper-secondary dark:text-ink-secondary mb-6 max-w-md mx-auto"
+                i18n="@@favorites.empty.message"
+              >
                 Explore our collection and add your favorite manga to easily keep track
               </p>
-              <a
-                routerLink="/"
-                class="btn-primary inline-flex items-center space-x-2"
-              >
+              <a routerLink="/" class="btn-primary">
                 <ng-icon
                   name="heroMagnifyingGlass"
-                  class="w-5 h-5"
+                  class="w-4 h-4"
                 ></ng-icon>
                 <span i18n="@@favorites.empty.explore">Explore Manga</span>
               </a>

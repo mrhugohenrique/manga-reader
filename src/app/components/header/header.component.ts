@@ -6,86 +6,88 @@ import { FavoritesService } from "../../services/favorites.service";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { NgIconComponent, provideIcons } from "@ng-icons/core";
-import { heroMoon, heroSun, heroBars3 } from "@ng-icons/heroicons/outline";
+import { heroMoon, heroSun, heroBars3, heroXMark } from "@ng-icons/heroicons/outline";
 import { LanguageSelectorComponent } from "../language-selector/language-selector.component";
 
 @Component({
   selector: "app-header",
   standalone: true,
-   imports: [CommonModule, RouterModule, LanguageSelectorComponent, NgIconComponent],
-  providers: [provideIcons({ heroMoon, heroSun, heroBars3 })],
+  imports: [CommonModule, RouterModule, LanguageSelectorComponent, NgIconComponent],
+  providers: [provideIcons({ heroMoon, heroSun, heroBars3, heroXMark })],
   template: `
     <header
-      class="bg-white dark:bg-manga-dark-secondary shadow-sm border-b border-gray-200 dark:border-manga-dark-accent sticky top-0 z-50"
+      class="bg-paper-card/95 dark:bg-ink-deep/95 backdrop-blur-sm border-b border-black/[0.08] dark:border-white/[0.08] sticky top-0 z-50"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <div class="flex items-center">
-            <a routerLink="/" class="flex items-center space-x-2 group">
-              <div
-                class="text-2xl group-hover:scale-110 transition-transform duration-200"
-              >
-                📚
-              </div>
-              <span class="text-xl font-bold text-gray-900 dark:text-white" i18n="@@app.title"
-                >Manga Reader</span
-              >
-            </a>
-          </div>
-
-          <nav class="hidden md:flex items-center space-x-8">
-            <a
-              routerLink="/"
-              routerLinkActive="text-primary-600 dark:text-primary-400"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-colors duration-200"
-              i18n="@@nav.home"
-            >
-              Home
-            </a>
-            <a
-              routerLink="/favorites"
-              routerLinkActive="text-primary-600 dark:text-primary-400"
-              class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-colors duration-200 flex items-center space-x-1"
-            >
-              <span i18n="@@nav.favorites">Favorites</span>
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-14">
+          <div class="flex items-center gap-8">
+            <a routerLink="/" class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-seal-500 rounded-md">
               <span
-                *ngIf="favoriteCount$ | async as count"
-                class="bg-primary-600 text-white text-xs rounded-full px-2 py-0.5 min-w-[20px] text-center"
+                class="w-6 h-6 rounded-[5px] bg-seal-600 text-white font-mono text-[11px] font-medium flex items-center justify-center tracking-tight"
+                aria-hidden="true"
               >
-                {{ count }}
+                巻
+              </span>
+              <span class="text-base font-medium text-paper-text dark:text-ink-text" i18n="@@app.title">
+                Manga Reader
               </span>
             </a>
-          </nav>
 
-          <div class="flex items-center space-x-4">
+            <nav class="hidden md:flex items-center gap-6">
+              <a
+                routerLink="/"
+                routerLinkActive="text-paper-text dark:text-ink-text font-medium"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="text-sm text-paper-secondary dark:text-ink-secondary hover:text-paper-text dark:hover:text-ink-text transition-colors duration-150"
+                i18n="@@nav.home"
+              >
+                Home
+              </a>
+              <a
+                routerLink="/favorites"
+                routerLinkActive="text-paper-text dark:text-ink-text font-medium"
+                class="text-sm text-paper-secondary dark:text-ink-secondary hover:text-paper-text dark:hover:text-ink-text transition-colors duration-150 flex items-center gap-2"
+              >
+                <span i18n="@@nav.favorites">Favorites</span>
+                <span
+                  *ngIf="favoriteCount$ | async as count"
+                  class="font-mono text-xs tabular text-paper-muted dark:text-ink-muted bg-paper-raised dark:bg-ink-raised border border-black/[0.08] dark:border-white/[0.08] rounded px-1.5 py-0.5"
+                >
+                  {{ count }}
+                </span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-2">
             <app-language-selector></app-language-selector>
 
             <button
               (click)="toggleTheme()"
-              class="p-2 rounded-lg bg-gray-100 dark:bg-manga-dark-accent hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200"
+              class="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-paper-raised dark:bg-ink-raised border border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.16] dark:hover:border-white/[0.16] text-paper-secondary dark:text-ink-secondary transition-colors duration-150"
               [title]="(isDark$ | async) ? 'Light mode' : 'Dark mode'"
               i18n-title="@@theme.toggle"
             >
               <ng-icon
                 *ngIf="!(isDark$ | async)"
                 name="heroMoon"
-                class="w-5 h-5 text-gray-600"
+                class="w-4 h-4"
               ></ng-icon>
               <ng-icon
                 *ngIf="isDark$ | async"
                 name="heroSun"
-                class="w-5 h-5 text-yellow-400"
+                class="w-4 h-4"
               ></ng-icon>
             </button>
 
             <button
               (click)="toggleMobileMenu()"
-              class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-manga-dark-accent hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200"
+              class="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg bg-paper-raised dark:bg-ink-raised border border-black/[0.08] dark:border-white/[0.08] text-paper-secondary dark:text-ink-secondary transition-colors duration-150"
+              aria-label="Menu"
             >
               <ng-icon
-                name="heroBars3"
-                class="w-5 h-5 text-gray-600 dark:text-gray-300"
+                [name]="showMobileMenu ? 'heroXMark' : 'heroBars3'"
+                class="w-4 h-4"
               ></ng-icon>
             </button>
           </div>
@@ -93,15 +95,15 @@ import { LanguageSelectorComponent } from "../language-selector/language-selecto
 
         <div
           *ngIf="showMobileMenu"
-          class="md:hidden py-4 border-t border-gray-200 dark:border-manga-dark-accent animate-slide-up"
+          class="md:hidden py-3 border-t border-black/[0.08] dark:border-white/[0.08] animate-slide-up"
         >
-          <nav class="flex flex-col space-y-4">
+          <nav class="flex flex-col gap-1">
             <a
               routerLink="/"
               (click)="closeMobileMenu()"
-              routerLinkActive="text-primary-600 dark:text-primary-400"
+              routerLinkActive="bg-paper-raised dark:bg-ink-raised text-paper-text dark:text-ink-text font-medium"
               [routerLinkActiveOptions]="{ exact: true }"
-              class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-colors duration-200"
+              class="h-9 px-3 rounded-lg flex items-center text-sm text-paper-secondary dark:text-ink-secondary"
               i18n="@@nav.home"
             >
               Home
@@ -109,13 +111,13 @@ import { LanguageSelectorComponent } from "../language-selector/language-selecto
             <a
               routerLink="/favorites"
               (click)="closeMobileMenu()"
-              routerLinkActive="text-primary-600 dark:text-primary-400"
-              class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition-colors duration-200 flex items-center space-x-2"
+              routerLinkActive="bg-paper-raised dark:bg-ink-raised text-paper-text dark:text-ink-text font-medium"
+              class="h-9 px-3 rounded-lg flex items-center justify-between text-sm text-paper-secondary dark:text-ink-secondary"
             >
               <span i18n="@@nav.favorites">Favorites</span>
               <span
                 *ngIf="favoriteCount$ | async as count"
-                class="bg-primary-600 text-white text-xs rounded-full px-2 py-0.5 min-w-[20px] text-center"
+                class="font-mono text-xs tabular text-paper-muted dark:text-ink-muted"
               >
                 {{ count }}
               </span>

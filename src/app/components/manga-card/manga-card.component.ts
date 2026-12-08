@@ -13,63 +13,56 @@ import { heroHeart, heroBookOpen } from "@ng-icons/heroicons/outline";
   imports: [CommonModule, RouterModule, NgIconComponent],
   providers: [provideIcons({ heroHeart, heroBookOpen })],
   template: `
-    <div
-      class="manga-card h-full flex flex-col cursor-pointer"
+    <article
+      class="manga-card h-full flex flex-col cursor-pointer group"
       (click)="navigateToDetails()"
     >
-      <div class="relative aspect-[3/4] overflow-hidden">
+      <div class="relative aspect-[3/4] overflow-hidden bg-paper-raised dark:bg-ink-raised">
         <img
           [src]="coverUrl"
           [alt]="getTitle()"
           (error)="onImageError($event)"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          class="w-full h-full object-cover"
           loading="lazy"
         />
 
-        <div class="absolute top-2 left-2">
-          <span
-            [class]="getStatusClass()"
-            class="px-2 py-1 text-xs font-medium rounded-full"
-          >
+        <div class="absolute top-2.5 left-2.5">
+          <span [class]="getStatusClass()">
             {{ getStatusText() }}
           </span>
         </div>
 
         <button
           (click)="toggleFavorite($event)"
-          class="absolute top-2 right-2 p-2 rounded-full bg-black/50 hover:bg-black/70 transition-colors duration-200"
+          class="absolute top-2.5 right-2.5 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-ink-deep/75 hover:bg-ink-deep/90 text-white transition-colors duration-150"
           [title]="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
           i18n-title="@@manga.favorite.toggle"
         >
           <ng-icon
             name="heroHeart"
             class="w-4 h-4"
-            [class.text-red-500]="isFavorite"
+            [class.text-seal-500]="isFavorite"
             [class.text-white]="!isFavorite"
           ></ng-icon>
         </button>
-
-        <div
-          class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"
-        ></div>
       </div>
 
       <div class="p-4 flex-1 flex flex-col">
         <h3
-          class="font-semibold text-gray-900 dark:text-white text-sm line-clamp-2 mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200"
+          class="font-medium text-paper-text dark:text-ink-text text-sm leading-5 line-clamp-2 mb-1.5 group-hover:text-seal-600 dark:group-hover:text-seal-500 transition-colors duration-150"
         >
           {{ getTitle() }}
         </h3>
 
         <div class="flex-1">
-          <p class="text-gray-600 dark:text-gray-400 text-xs line-clamp-3 mb-3">
+          <p class="text-paper-secondary dark:text-ink-secondary text-xs leading-4 line-clamp-2 mb-3">
             {{ getDescription() }}
           </p>
 
           <div class="flex flex-wrap gap-1 mb-3">
             <span
               *ngFor="let tag of getTopTags(); trackBy: trackByTagId"
-              class="px-2 py-1 bg-gray-100 dark:bg-manga-dark-accent text-gray-700 dark:text-gray-300 text-xs rounded-full"
+              class="px-2 py-0.5 bg-paper-raised dark:bg-ink-raised border border-black/[0.06] dark:border-white/[0.06] text-paper-secondary dark:text-ink-secondary text-[11px] rounded"
             >
               {{ getTagName(tag) }}
             </span>
@@ -77,21 +70,19 @@ import { heroHeart, heroBookOpen } from "@ng-icons/heroicons/outline";
         </div>
 
         <div
-          class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mt-auto"
+          class="flex items-center justify-between pt-2.5 border-t border-black/[0.06] dark:border-white/[0.06] text-xs font-mono tabular text-paper-muted dark:text-ink-muted mt-auto"
         >
-          <span *ngIf="manga.attributes.year">{{ manga.attributes.year }}</span>
+          <span>{{ manga.attributes.year || '—' }}</span>
           <span
             *ngIf="manga.attributes.lastChapter"
-            class="flex items-center space-x-1"
+            class="flex items-center gap-1"
           >
-            <ng-icon name="heroBookOpen" class="w-3 h-3"></ng-icon>
-            <span i18n="@@manga.chapter"
-              >Ch. {{ manga.attributes.lastChapter }}</span
-            >
+            <ng-icon name="heroBookOpen" class="w-3.5 h-3.5"></ng-icon>
+            <span i18n="@@manga.chapter">Ch. {{ manga.attributes.lastChapter }}</span>
           </span>
         </div>
       </div>
-    </div>
+    </article>
   `,
 })
 export class MangaCardComponent implements OnInit {
@@ -100,6 +91,9 @@ export class MangaCardComponent implements OnInit {
 
   coverUrl: string | null = null;
   isFavorite = false;
+
+  private readonly _fallbackCover =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='341' viewBox='0 0 256 341'%3E%3Crect width='256' height='341' fill='%23262421'/%3E%3Cpath d='M96 130h64v80H96z' fill='none' stroke='%238a847a' stroke-width='2'/%3E%3C/svg%3E";
 
   constructor(
     private _router: Router,
@@ -130,9 +124,7 @@ export class MangaCardComponent implements OnInit {
           "256"
         ) || null;
     } else {
-      this.coverUrl =
-        this.manga.coverUrl ||
-        "https://via.placeholder.com/256x341/e5e7eb/6b7280?text=No+Cover";
+      this.coverUrl = this.manga.coverUrl || this._fallbackCover;
     }
   }
 
@@ -192,19 +184,19 @@ export class MangaCardComponent implements OnInit {
 
   getStatusClass(): string {
     const status = this.manga.attributes.status;
-    const baseClasses = "px-2 py-1 text-xs font-medium rounded-full";
+    const baseClasses = "px-2 py-0.5 text-[11px] font-medium rounded border";
 
     switch (status) {
       case "ongoing":
-        return `${baseClasses} bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400`;
+        return `${baseClasses} bg-emerald-950/85 border-emerald-500/30 text-emerald-300`;
       case "completed":
-        return `${baseClasses} bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400`;
+        return `${baseClasses} bg-sky-950/85 border-sky-500/30 text-sky-300`;
       case "hiatus":
-        return `${baseClasses} bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400`;
+        return `${baseClasses} bg-amber-950/85 border-amber-500/30 text-amber-300`;
       case "cancelled":
-        return `${baseClasses} bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400`;
+        return `${baseClasses} bg-red-950/85 border-red-500/30 text-red-300`;
       default:
-        return `${baseClasses} bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400`;
+        return `${baseClasses} bg-ink-deep/85 border-white/15 text-ink-text`;
     }
   }
 
@@ -222,8 +214,7 @@ export class MangaCardComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    event.target.src =
-      "https://via.placeholder.com/256x341/e5e7eb/6b7280?text=Erro+ao+Carregar";
+    event.target.src = this._fallbackCover;
   }
 
   trackByTagId(index: number, tag: any): string {

@@ -6,77 +6,65 @@ import { MangaService } from "../../services/manga.service";
 import { FavoritesService } from "../../services/favorites.service";
 import { Chapter, ChapterPages } from "../../models/manga.model";
 import { FormsModule } from "@angular/forms";
+import { NgIconComponent, provideIcons } from "@ng-icons/core";
+import {
+  heroChevronLeft,
+  heroChevronRight,
+  heroCog6Tooth,
+  heroExclamationTriangle,
+} from "@ng-icons/heroicons/outline";
 
 @Component({
   selector: "app-reader",
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, NgIconComponent],
+  providers: [
+    provideIcons({
+      heroChevronLeft,
+      heroChevronRight,
+      heroCog6Tooth,
+      heroExclamationTriangle,
+    }),
+  ],
   template: `
-    <div class="min-h-screen bg-black text-white">
+    <div class="min-h-screen bg-ink-deep text-ink-text">
       <header
-        class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm border-b border-gray-800 transition-transform duration-300"
-        [class.transform]="!showUI"
+        class="fixed top-0 left-0 right-0 z-50 bg-ink-deep/95 backdrop-blur-sm border-b border-white/[0.08] transition-transform duration-200"
         [class.-translate-y-full]="!showUI"
       >
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-16">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-14">
             <button
               (click)="goBack()"
-              class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors duration-200"
+              class="flex items-center gap-1.5 text-sm text-ink-secondary hover:text-ink-text transition-colors duration-150"
             >
-              <svg
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15 19l-7-7 7-7"
-                ></path>
-              </svg>
+              <ng-icon name="heroChevronLeft" class="w-4 h-4"></ng-icon>
               <span>Voltar</span>
             </button>
 
             <div *ngIf="chapter" class="text-center">
-              <h1 class="text-lg font-semibold">
+              <h1 class="text-sm font-medium text-ink-text font-mono tabular">
                 Capítulo {{ chapter.attributes.chapter || "?" }}
               </h1>
-              <p *ngIf="chapter.attributes.title" class="text-sm text-gray-400">
+              <p *ngIf="chapter.attributes.title" class="text-xs text-ink-muted">
                 {{ chapter.attributes.title }}
               </p>
             </div>
 
-            <div class="flex items-center space-x-4">
-              <div *ngIf="pages.length > 0" class="text-sm text-gray-400">
+            <div class="flex items-center gap-3">
+              <div
+                *ngIf="pages.length > 0"
+                class="font-mono text-xs tabular text-ink-muted"
+              >
                 {{ currentPage + 1 }} / {{ pages.length }}
               </div>
 
               <button
                 (click)="toggleSettings()"
-                class="p-2 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-ink-raised border border-white/[0.08] text-ink-secondary hover:text-ink-text transition-colors duration-150"
+                aria-label="Configurações de leitura"
               >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                  ></path>
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  ></path>
-                </svg>
+                <ng-icon name="heroCog6Tooth" class="w-4 h-4"></ng-icon>
               </button>
             </div>
           </div>
@@ -85,33 +73,33 @@ import { FormsModule } from "@angular/forms";
 
       <div
         *ngIf="showSettings"
-        class="fixed top-16 right-4 z-40 bg-gray-900 rounded-lg shadow-xl p-4 w-64 animate-slide-up"
+        class="fixed top-16 right-4 z-40 bg-ink-card border border-white/[0.08] rounded-xl shadow-xl p-4 w-64 animate-slide-up"
       >
-        <h3 class="text-lg font-semibold mb-4">Configurações</h3>
+        <h3 class="text-sm font-medium text-ink-text mb-4">Configurações</h3>
 
         <div class="mb-4">
-          <label class="block text-sm font-medium mb-2">Modo de Leitura</label>
+          <label class="block text-xs text-ink-secondary mb-1.5">Modo de leitura</label>
           <select
             [(ngModel)]="readingMode"
             (change)="onReadingModeChange()"
-            class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white"
+            class="w-full h-9 bg-ink-raised border border-white/[0.08] rounded-lg px-3 text-sm text-ink-text"
           >
             <option value="vertical">Vertical</option>
             <option value="horizontal">Horizontal</option>
           </select>
         </div>
 
-        <div class="mb-4">
-          <label class="block text-sm font-medium mb-2">Ajuste da Página</label>
+        <div>
+          <label class="block text-xs text-ink-secondary mb-1.5">Ajuste da página</label>
           <select
             [(ngModel)]="pageFit"
             (change)="onPageFitChange()"
-            class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white"
+            class="w-full h-9 bg-ink-raised border border-white/[0.08] rounded-lg px-3 text-sm text-ink-text"
           >
-            <option value="width">Ajustar à Largura</option>
-            <option value="height">Ajustar à Altura</option>
-            <option value="both">Ajustar à Tela</option>
-            <option value="original">Tamanho Original</option>
+            <option value="width">Ajustar à largura</option>
+            <option value="height">Ajustar à altura</option>
+            <option value="both">Ajustar à tela</option>
+            <option value="original">Tamanho original</option>
           </select>
         </div>
       </div>
@@ -122,29 +110,28 @@ import { FormsModule } from "@angular/forms";
       >
         <div class="text-center">
           <div
-            class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"
+            class="animate-spin rounded-full h-8 w-8 border-2 border-seal-500 border-t-transparent mx-auto mb-3"
           ></div>
-          <p class="text-gray-400">Carregando capítulo...</p>
+          <p class="text-sm text-ink-secondary">Carregando capítulo</p>
         </div>
       </div>
 
-      <div *ngIf="error" class="flex items-center justify-center min-h-screen">
-        <div class="text-center">
-          <div class="text-6xl mb-4">⚠️</div>
-          <h3 class="text-xl font-semibold mb-2">Erro ao carregar capítulo</h3>
-          <p class="text-gray-400 mb-6">{{ error }}</p>
-          <button
-            (click)="retry()"
-            class="bg-white text-black px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-200"
-          >
-            Tentar Novamente
+      <div *ngIf="error" class="flex items-center justify-center min-h-screen px-4">
+        <div class="text-center max-w-md bg-ink-card border border-white/[0.08] rounded-xl p-8">
+          <div class="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 inline-flex items-center justify-center mb-4 text-red-400">
+            <ng-icon name="heroExclamationTriangle" class="w-5 h-5"></ng-icon>
+          </div>
+          <h3 class="text-lg font-medium text-ink-text mb-1">Erro ao carregar capítulo</h3>
+          <p class="text-sm text-ink-secondary mb-6">{{ error }}</p>
+          <button (click)="retry()" class="btn-primary">
+            Tentar novamente
           </button>
         </div>
       </div>
 
       <div
         *ngIf="!loading && !error && pages.length > 0"
-        class="pt-16"
+        class="pt-14"
         (click)="toggleUI()"
       >
         <div *ngIf="readingMode === 'vertical'" class="max-w-4xl mx-auto">
@@ -186,53 +173,31 @@ import { FormsModule } from "@angular/forms";
         <button
           *ngIf="currentPage > 0"
           (click)="previousPage($event)"
-          class="ml-4 p-3 bg-black/50 hover:bg-black/70 rounded-full transition-colors duration-200 pointer-events-auto"
+          class="ml-4 w-10 h-10 inline-flex items-center justify-center bg-ink-deep/80 hover:bg-ink-card border border-white/[0.12] rounded-lg transition-colors duration-150 pointer-events-auto"
+          aria-label="Página anterior"
         >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            ></path>
-          </svg>
+          <ng-icon name="heroChevronLeft" class="w-5 h-5"></ng-icon>
         </button>
 
         <button
           *ngIf="currentPage < pages.length - 1"
           (click)="nextPage($event)"
-          class="mr-4 p-3 bg-black/50 hover:bg-black/70 rounded-full transition-colors duration-200 pointer-events-auto"
+          class="mr-4 w-10 h-10 inline-flex items-center justify-center bg-ink-deep/80 hover:bg-ink-card border border-white/[0.12] rounded-lg transition-colors duration-150 pointer-events-auto"
+          aria-label="Próxima página"
         >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            ></path>
-          </svg>
+          <ng-icon name="heroChevronRight" class="w-5 h-5"></ng-icon>
         </button>
       </div>
 
       <div
         *ngIf="!showUI && pages.length > 0"
-        class="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-40 bg-black/90 backdrop-blur-sm rounded-full px-4 py-2"
+        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-ink-card/95 border border-white/[0.08] rounded-lg px-4 py-2"
       >
-        <div class="flex items-center space-x-4 text-sm">
+        <div class="flex items-center gap-3 font-mono text-xs tabular">
           <span>{{ currentPage + 1 }} / {{ pages.length }}</span>
-          <div class="w-32 bg-gray-700 rounded-full h-2">
+          <div class="w-32 bg-ink-raised rounded-full h-1 overflow-hidden">
             <div
-              class="bg-white h-2 rounded-full transition-all duration-300"
+              class="bg-seal-500 h-1 rounded-full transition-[width] duration-200"
               [style.width.%]="((currentPage + 1) / pages.length) * 100"
             ></div>
           </div>
@@ -240,24 +205,6 @@ import { FormsModule } from "@angular/forms";
       </div>
     </div>
   `,
-  styles: [
-    `
-      .animate-slide-up {
-        animation: slideUp 0.3s ease-out;
-      }
-
-      @keyframes slideUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    `,
-  ],
 })
 export class ReaderComponent implements OnInit, OnDestroy {
   private _destroy$ = new Subject<void>();
@@ -305,7 +252,7 @@ export class ReaderComponent implements OnInit, OnDestroy {
         },
         error: (error) => {
           console.error("Erro ao carregar capítulo:", error);
-          this.error = "Erro ao carregar capítulo. Tente novamente.";
+          this.error = "Erro ao carregar capítulo. Tente novamente";
           this.loading = false;
         },
       });
@@ -398,7 +345,7 @@ export class ReaderComponent implements OnInit, OnDestroy {
   }
 
   getImageClasses(): string {
-    const baseClasses = "transition-all duration-300";
+    const baseClasses = "transition-opacity duration-200";
 
     switch (this.pageFit) {
       case "width":
@@ -441,19 +388,15 @@ export class ReaderComponent implements OnInit, OnDestroy {
       const progress = Math.round(
         ((this.currentPage + 1) / this.pages.length) * 100
       );
-      // Update reading progress in favorites if this manga is favorited
-      // This would require knowing the manga ID, which we'd need to get from the chapter data
     }
   }
 
-  onImageLoad(index: number): void {
-    // Image loaded successfully
-  }
+  onImageLoad(index: number): void {}
 
   onImageError(event: any, index: number): void {
     console.error(`Erro ao carregar página ${index + 1}`);
     event.target.src =
-      "https://via.placeholder.com/800x1200/374151/9ca3af?text=Erro+ao+Carregar";
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1200' viewBox='0 0 800 1200'%3E%3Crect width='800' height='1200' fill='%231c1a18'/%3E%3C/svg%3E";
   }
 
   goBack(): void {

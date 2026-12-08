@@ -8,24 +8,24 @@ import { RouterModule } from "@angular/router";
   imports: [CommonModule, RouterModule],
   template: `
     <footer
-      class="bg-white dark:bg-manga-dark-secondary border-t border-gray-200 dark:border-manga-dark-accent"
+      class="bg-paper-card dark:bg-ink-deep border-t border-black/[0.08] dark:border-white/[0.08]"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div
-          class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0"
+          class="flex flex-col sm:flex-row justify-between items-center gap-2"
         >
           <div
-            class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm"
+            class="text-paper-muted dark:text-ink-muted text-xs"
             i18n="@@footer.copyright"
           >
             © {{ currentYear }} Manga Reader. All rights reserved.
           </div>
-          <nav class="flex space-x-4">
+          <nav class="flex items-center gap-4">
             <a
               href="https://github.com/mrhugohenrique/"
               target="_blank"
               rel="noopener"
-              class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-xs sm:text-sm transition-colors duration-200"
+              class="text-paper-secondary dark:text-ink-secondary hover:text-paper-text dark:hover:text-ink-text text-xs transition-colors duration-150"
               i18n="@@footer.github"
               >GitHub - Hugo Henrique</a
             >
