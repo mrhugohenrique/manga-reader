@@ -39,12 +39,16 @@ export async function GET(request) {
     const value = upstream.headers.get(name);
     if (value) headers.set(name, value);
   }
-  headers.set(
-    "cache-control",
-    base === TARGETS.covers
-      ? "public, max-age=86400, s-maxage=604800"
-      : "public, max-age=0, s-maxage=60, stale-while-revalidate=300"
-  );
+  // Cache only successful responses, so a brief MangaDex outage or a bad
+  // request doesn't keep being served from the CDN after it's resolved.
+  let cacheControl = "no-store";
+  if (upstream.ok) {
+    cacheControl =
+      base === TARGETS.covers
+        ? "public, max-age=86400, s-maxage=604800"
+        : "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
+  }
+  headers.set("cache-control", cacheControl);
 
   return new Response(upstream.body, { status: upstream.status, headers });
 }
