@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/mangadex/:path*",
-      "destination": "/api/mangadex?__target=api&__path=:path*"
+      "source": "/api/mangadex/:mdpath*",
+      "destination": "/api/mangadex?__target=api&__path=:mdpath*"
     },
     {
-      "source": "/api/covers/:path*",
-      "destination": "/api/mangadex?__target=covers&__path=:path*"
+      "source": "/api/covers/:mdpath*",
+      "destination": "/api/mangadex?__target=covers&__path=:mdpath*"
     }
   ]
 }

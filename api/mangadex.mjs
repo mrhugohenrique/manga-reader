@@ -21,8 +21,11 @@ export async function GET(request) {
     return new Response("Bad request", { status: 400 });
   }
 
-  url.searchParams.delete("__target");
-  url.searchParams.delete("__path");
+  // Vercel also adds the rewrite's named capture (:mdpath*) to the query;
+  // MangaDex rejects unknown params, so drop our routing params before forwarding.
+  for (const name of ["__target", "__path", "mdpath"]) {
+    url.searchParams.delete(name);
+  }
   const query = url.searchParams.toString();
   const upstreamUrl = `${base}/${path}${query ? `?${query}` : ""}`;
 
